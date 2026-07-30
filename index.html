@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS OS 3D - Next Gen Spatial Computing Environment</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <h2>INITIALIZING NEXUS SPATIAL ENGINE v4.0...</h2>
+    <div class="scan-line"></div>
+  </div>
+
+  <div class="accent-corner top-left"></div>
+  <div class="accent-corner bottom-right"></div>
+
+  <div id="webgl-container"></div>
+
+  <div class="hud-layer">
+    <!-- Top HUD Navigation -->
+    <div class="top-bar">
+      <div class="brand">
+        <h1>NEXUS // OS</h1>
+      </div>
+      <div class="system-status">
+        <div class="status-item"><div class="pulse-dot"></div> CORE: OPTIMAL</div>
+        <div class="status-item">FPS: <span id="fpsCount">60</span></div>
+        <div class="status-item">AUDIO: SYNTH ACTIVE</div>
+      </div>
+    </div>
+
+    <!-- Workspace UI Windows -->
+    <div class="workspace">
+      <!-- Live Command Terminal -->
+      <div class="interactive-card terminal-window">
+        <div class="window-header">
+          <span>TERMINAL_CLI v1.0</span>
+          <span>DEVPOST_BUILD</span>
+        </div>
+        <div class="terminal-body" id="terminalOutput">
+          <div>> NEXUS OS Initialized...</div>
+          <div>> Type <span style="color:#fff;">'help'</span> for system commands.</div>
+          <div>> Spatial 3D Engine ready. Drag workspace to rotate.</div>
+        </div>
+        <div class="terminal-input-line">
+          <span>></span>
+          <input type="text" class="terminal-input" id="termInput" placeholder="enter command..." autocomplete="off">
+        </div>
+      </div>
+
+      <!-- Live 3D Core Color Customizer -->
+      <div class="interactive-card customizer-window">
+        <div class="window-header">
+          <span>CORE ENGINE MOD</span>
+        </div>
+        <div class="control-group">
+          <label>PLASMA FREQUENCY COLOR</label>
+          <div class="color-picker-btns">
+            <div class="color-btn" style="background:#00f0ff;" onclick="changeCoreColor(0x00f0ff)"></div>
+            <div class="color-btn" style="background:#ff0055;" onclick="changeCoreColor(0xff0055)"></div>
+            <div class="color-btn" style="background:#7000ff;" onclick="changeCoreColor(0x7000ff)"></div>
+            <div class="color-btn" style="background:#00ff66;" onclick="changeCoreColor(0x00ff66)"></div>
+          </div>
+        </div>
+        <div class="control-group">
+          <label>CORE WIREFRAME DENSITY</label>
+          <button class="dock-item" style="padding:6px 12px; font-size:0.7rem;" onclick="toggleWireframe()">TOGGLE MESH</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Spatial Navigation -->
+    <div class="dock">
+      <button class="dock-item active" onclick="navigatePerspective('overview', this)">NEXUS CORE</button>
+      <button class="dock-item" onclick="navigatePerspective('data', this)">DATA VAULT</button>
+      <button class="dock-item" onclick="navigatePerspective('security', this)">SECURITY MATRIX</button>
+    </div>
+  </div>
+
+  <!-- External Libraries: Three.js & GSAP -->
+  <script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
